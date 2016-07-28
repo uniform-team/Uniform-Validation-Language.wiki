@@ -6,7 +6,7 @@
 
 # Client-Side
 
-The client-side validation can be used as a plug and play system. Simply include the two lines to the HTML file:
+It is very simple to add Uniform to the client side. Simply include the two lines in the HTML file:
 ```html
 <script src="path/to/uniform.js"></script>
 <script>uniform.options.href("path/to/script.ufm");</script>
