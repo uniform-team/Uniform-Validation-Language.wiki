@@ -15,7 +15,7 @@ myElement {
 ```
 This code states the following:
 * __myElement__ is __valid__ if the following condition is true
-** 1+3 equals 4
+* * 1+3 equals 4
 
 Since 1+3 does indeed equal 4, the condition is evaluated to **true**, and so the valid tag of **myElement** is set to **true**.
 
