@@ -1,1 +1,68 @@
-Welcome to the Uniform-Validation-Language wiki!
+# Background
+
+## What is Uniform?
+
+The design philosophy of the Uniform language is accurate, efficient, and accessible digital form validation.
+
+* Uniform code should follow natural spoken language
+* Think it, don't program it
+* Easy to learn and understand, even for non-programmers
+* Allow for smarter forms
+* Simple in design, but powerful and versatile
+* One language serves client and server
+
+The Uniform language allows users to easily set validation rules for HTML web forms and validate them. Additionally, the language allows a means to define relationships between form controls and allow the form to change dynamically based on both user input and the status of other controls. The language is also able to be executed server-side to allow the same piece of Uniform code to validate both the client-side HTML form and the server-side request data without requiring a customized solution for either.
+
+Uniform is the pain-free solution for any web form.
+
+# Example
+![html form][html_form]
+## Intended Form Logic
+
+The form asks the user to answer two questions:
+* Do you have a car?
+* If so, what is its make, model, and year?
+
+If the user does not have a car, then the following question, asking the make, model, and year, are irrelevant. As the form builder, I would like the form to adjust depending on the user's input, hiding or disabling the following three fields. So I would think to myself to add this rule:
+
+* If the check box is not checked, disable the make, model, and year textboxes.
+
+
+The following HTML markup constructs a web form for the user to fill out.
+
+## HTML Form
+
+```html
+<form id="myForm">
+  <input name="chkCar" type="checkbox">I have a car</input>
+  <div id="frmCar">
+    Make:  <input name="make"  type="text" /><br />
+    Model: <input name="model" type="text" /><br />
+    Year:  <input name="year"  type="text" /><br />
+  </div>
+  <button type="submit">Submit</button>
+</form>
+```
+
+## Uniform Validation Code
+
+The following code will apply the intended logic defined above:
+
+```
+carForm {
+    valid: 
+        subForm is valid or
+        checkBox equals false;
+}
+
+subForm {
+    valid: 
+        make  is valid and 
+        model is valid and 
+        year  is valid;
+    enabled:
+        checkBox equals true;
+}
+```
+
+[html_form]: http://i65.tinypic.com/2vjoj6d.png "Html Form"
