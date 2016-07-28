@@ -1,6 +1,32 @@
 ## Grammar Tree
 ![Grammar Tree](http://i68.tinypic.com/34q7d3m.png)
 
+## Variable Declaration
+```
+@myVarName: true; 
+```
+* A variable name begins with the __@__ and ends with __:__
+* The only naming restriction is that the variable name cannot contain __:__
+* After declaration, the variable name prefixed by the __@__ will be replaced by the evaluated right hand expression
+* A variable may be declared anywhere on its own line
+* A variable may be set to any operand
+* The value of a variable cannot be modified directly, although if set to an identifier can still be changed
+
+Example
+```
+@var1: otherElement;
+@var2: 10*5;
+
+element {
+    valid: @var1 is valid; //evaluates to true
+}
+
+otherElement {
+    valid: @var2 equals 50;
+}
+
+```
+
 ## Block
 ```javascript
 //Uniform Block
