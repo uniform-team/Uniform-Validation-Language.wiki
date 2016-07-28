@@ -1,5 +1,5 @@
 ## Block
-```
+```css
 //Uniform Block
 <identifier> {
     <tag>: <statement>;
