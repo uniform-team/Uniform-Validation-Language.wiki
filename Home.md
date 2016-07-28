@@ -65,4 +65,14 @@ subForm {
 }
 ```
 
+To extract the validity of the entire form in the javascript file, one would simply write the code:
+```javascript
+$("#carForm").ufm().valid() //evaluates to boolean
+```
+
+Similarly to check to see if the subForm is enabled, one would write:
+```javascript
+$("[name='subForm']").ufm().enabled() //evaluates to boolean
+```
+
 [html_form]: http://i65.tinypic.com/2vjoj6d.png "Html Form"
