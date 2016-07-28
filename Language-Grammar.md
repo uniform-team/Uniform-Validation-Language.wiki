@@ -9,6 +9,7 @@ A block is the highest level component of Uniform code. A block determines the a
 
 Below is a non-abstracted example using the code structure above:
 ```
+//Non-Abstracted Uniform Block
 myElement {
     valid: 1+3 equals 4;
 }
