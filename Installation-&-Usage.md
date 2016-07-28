@@ -1,7 +1,3 @@
-Contents:
-[](#Client-Side)
-[](#Server-Side)
-
 # Client-Side
 
 The client-side validation can be used as a plug and play system. Simply include the two lines to the HTML file:
