@@ -1,11 +1,11 @@
-## Blocks
+## Block
 ```
 //Uniform Block
-<selector> {
+<identifier> {
     <tag>: <statement>;
 }
 ```
-A block is the highest level component of Uniform code. A block determines the attributes of a particular Document Object Model element. 
+A block is the highest level component of Uniform code. A block determines the attributes of a particular Document Object Model element.  A Uniform program consists of one or more blocks. 
 
 Below is a non-abstracted example using the code structure above:
 ```
@@ -19,9 +19,21 @@ This code states the following:
 
 Since 1+3 does indeed equal 4, the condition is evaluated to **true**, and so the valid tag of **myElement** is set to **true**.
 
+## Identifiers
+Identifiers refer to the name of an input to be validated. They are written in two places.
+### As the header of a block
+The statements within the block apply to the block header identifier. Using the example in the block section above, the block header identifier is **myElement**. The tag **valid** evaluated to true, and so **("[name='myElement']")** will return true.
+
+### As an operand in a statement
+  * The value of the identifier is extracted and replaced at run time as a state.
 
 
- A Uniform program consists of one or more blocks. 
+
+
+## Statement
+A statement in Uniform must be a boolean expression. This is to say an expression that evaluates to either true or false. These statements are used to validate or invalidate a particular tag which is attached to the block identifier. 
+
+
 ## Tags
 ## Expessions
 ### Identifiers
