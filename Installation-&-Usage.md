@@ -14,7 +14,7 @@ It is very simple to add Uniform to the client side. Simply include the two line
 
 ## Form Submission
 
-Form submission is handled the same way it is in standard HTML. Uniform will automatically check that the submitting **<form>** tag is valid, and if so, it will submit the data in a format that the server validator expects. 
+Form submission is handled the same way it is in standard HTML. Uniform will automatically check that the submitting **\<form>** tag is valid, and if so, it will submit the data in a format that the server validator expects. 
 
 In the example below, when the user clicks the "Submit" button, the system automatically checks that **myForm** is valid, and if so, submits the checkbox (and any other inputs) as a **POST** request to **/submit**.
 
