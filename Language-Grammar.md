@@ -14,7 +14,7 @@
 * The value of a variable cannot be modified directly, although if set to an identifier can still be changed
 
 Example
-```
+```javascript
 //Unabstracted Variable Declaration
 @var1: otherElement;
 @var2: 10*5;
