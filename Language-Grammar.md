@@ -2,8 +2,9 @@
 ![Grammar Tree](http://i68.tinypic.com/34q7d3m.png)
 
 ## Variable Declaration
-```
-@myVarName: true; 
+```javascript
+//Variable Declaration
+<variable>: <expression>; 
 ```
 * A variable name begins with the __@__ and ends with __:__
 * The only naming restriction is that the variable name cannot contain __:__
@@ -14,6 +15,7 @@
 
 Example
 ```
+//Unabstracted Variable Declaration
 @var1: otherElement;
 @var2: 10*5;
 
