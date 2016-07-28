@@ -41,7 +41,7 @@ otherElement {
 * A Uniform program consists of one or more blocks. 
 
 Below is a non-abstracted example using the code structure above:
-```
+```javascript
 //Non-Abstracted Uniform Block
 myElement {
     valid: 1+3 equals 4;
