@@ -102,7 +102,7 @@ app.<verb>(
 );
 ```
 
-A filled-in example of this blueprint follows. When a **POST** request is sent to **/car/submit**, it is validated against the Uniform script residing at **car/car.ufm** to see if the **\$("\#rootForm")** selector is valid. If so, it will respond with the text "Valid!", otherwise it will respond with "Invalid!"
+A filled-in example of this blueprint follows. When a **POST** request is sent to **/car/submit**, it is validated against the Uniform script residing at **car/car.ufm** to see if the **\rootForm** selector is valid. If so, it will respond with the text "Valid!", otherwise it will respond with "Invalid!"
 
 ```javascript
 var express = require("express");
@@ -119,13 +119,13 @@ var validator = validate({
 app.post(
     // To this url
     "/car/submit",
-    // Validate against "car/car.ufm" with "#rootForm"
+    // Validate against "car/car.ufm" with "rootForm"
     validator,
-    // If $("#rootForm") was valid, run this code
+    // If rootForm was valid, run this code
     function (req, res) {
         res.end("Valid!"); // Successful
     },
-    // If $("#rootForm") was NOT valid (or had an error),
+    // If rootForm was NOT valid (or had an error),
     // run this code. MUST define all four params for Express
     // to run this correctly
     function (err, req, res, next) {
