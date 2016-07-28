@@ -1,6 +1,4 @@
-# Background
-
-## What is Uniform?
+# What is Uniform?
 
 The design philosophy of the Uniform language is accurate, efficient, and accessible digital form validation.
 
