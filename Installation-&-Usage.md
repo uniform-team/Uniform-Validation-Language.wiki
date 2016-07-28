@@ -42,7 +42,7 @@ uniform.submit.ajax(options).then(function (res) {
 
 The AJAX function is given an options object which should align to the format of the options in jQuery's **$.ajax()** call. Behind the scenes, all the **uniform.submit.ajax()** function does is replace the **options.data** value with Uniform data to submit, and then calls **\$.ajax()** to send the request.
 
-This does _not_ check if a form is valid. This decision was made because AJAX requests are often built ad hoc for a particular kind of action which was probably hidden from the user and may not have any kind of **<form>** tag existing on the page to validate. Because of this, the **uniform.submit.ajax()** function does not check if anything is valid on the client. If the developer wanted such behavior, then he/she could simply check before sending the request like so:
+This does _not_ check if a form is valid. This decision was made because AJAX requests are often built ad hoc for a particular kind of action which was probably hidden from the user and may not have any kind of **/<form>** tag existing on the page to validate. Because of this, the **uniform.submit.ajax()** function does not check if anything is valid on the client. If the developer wanted such behavior, then he/she could simply check before sending the request like so:
 
 ```javascript
 if ($("#rootForm").ufm().valid()) {
