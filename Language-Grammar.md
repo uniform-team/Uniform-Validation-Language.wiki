@@ -3,7 +3,7 @@
 
 ## Uniform Program
 ```javascript
-//Uniform Program
+//Uniform Program Grammar
 	<variableDeclaration>
 	<block>
 	<block>
@@ -11,10 +11,31 @@
 ```
 * Consists of 1 or more Variable Declaration or Block
 
+```javascript
+//Uniform Program Example
+
+@var1: "example variable";
+
+carForm {
+    valid: 
+        subForm is valid or
+        checkBox equals false;
+}
+
+subForm {
+    valid: 
+        make  is valid and 
+        model is valid and 
+        year  is valid;
+    enabled:
+        checkBox equals true;
+}
+```
+
 
 ## Variable Declaration
 ```javascript
-//Variable Declaration
+//Variable Declaration Grammar
 <variable>: <expression>; 
 ```
 * A variable name begins with the __@__ and ends with __:__
@@ -26,10 +47,12 @@
 
 Below is a non-abstracted example using the code structure above:
 ```javascript
-//Variable Declaration 1
+//Variable Declaration Example
+
+//Declaration for var1
 @var1: otherElement;
 
-//Variable Declaration 2
+//Declaration for var2
 @var2: 10*5;
 
 element {
@@ -44,7 +67,7 @@ otherElement {
 
 ## Block
 ```javascript
-//Uniform Block
+//Block Grammar
 <identifier> {
     <statements>
 }
@@ -54,7 +77,7 @@ otherElement {
 
 Below is a non-abstracted example using the code structure above:
 ```javascript
-//Non-Abstracted Uniform Block
+//Block Example
 myElement {
     valid: 1+3 equals 4;
     enabled: true; //true by default, even if omitted
@@ -72,7 +95,11 @@ This code states the following:
 Since 1+3 does indeed equal 4, the condition is evaluated to **true**, and so the valid tag of **myElement** is set to **true**. The enabled tag is set to **true** and the visible tag is also set to **true**.
 
 ## Identifier
-An _identifier_ refer to the name of an HTML input to be validated. They are written in two places.
+* An _identifier_ refers to the name of an HTML input to be validated. 
+* The only restriction to an identifier is that it must not be a key word in Uniform.
+
+An _identifier_ is written in two places:
+
 ### 1. As the header of a block
 
 * The statements within the block apply to the block header identifier. 
@@ -89,6 +116,7 @@ Using the same example in the block section above, the block header identifier i
 
 For example:
 ```javascript
+//Identifier Example
 myElement {
     valid: otherElement equals true; 
     //otherElement evaluates to true, so myElement is also true
@@ -102,21 +130,27 @@ otherElement {
 
 ## Statements
 ```javascript
-//one or more statements
+//Statements Grammar
 <statement>
-...
+...//any number of statement
 <statement>
 ```
 * Statements is one or more statement
 
 ## Statement
 ```javascript
+//Statement Grammar
+<tag>: <expression>;
+```
+
+* A _statement_ is used to validate or invalidate a particular _tag_ which is attached to the block _identifier_. 
+* If multiple statements with the same _tag_ are written in the same _block_, the latter _statement_ will be taken, and any previous _statement_ with the same _tag_ will be overwritten.
+
+```javascript
+//Statement Example
 
 ```
 
-* A statement in Uniform must be a boolean expression (true or false)
-* A Statement is used to validate or invalidate a particular tag which is attached to the block identifier. 
-* A statement is written directly following a __tag__
 
 
 ## Tags
