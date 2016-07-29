@@ -148,12 +148,23 @@ otherElement {
 
 ```javascript
 //Statement Example
-
+valid: myElement equals true;
 ```
 
+## Tag
+```javascript
+//Tag Grammar
+valid | enabled | visible
+```
 
+* A _tag_ is a boolean value associated with the block header _identifier_
+* There are currently three different _tag_ that are supported: valid, enabled, and visible
+* The value of a _tag_ is defined by an expression
+* The value of a _tag_ may be extracted in javascript by using the following code:
+```javascript
+$("#myElement").ufm().valid() //or .enabled() or .visible()
+```
 
-## Tags
 ## Expessions
 ### Identifiers
 ### Operators
