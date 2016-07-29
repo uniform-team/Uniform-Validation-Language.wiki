@@ -23,7 +23,7 @@ The form asks the user to answer two questions:
 * Do you have a car?
 * If so, what is its make, model, and year?
 
-If the user does not have a car, then the following question, asking the make, model, and year, are irrelevant. As the form builder, I would like the form to adjust depending on the user's input, hiding or disabling the following three fields. So I would think to myself to add this rule:
+If the user does not have a car, then the following questions, asking the make, model, and year, are irrelevant. As the form builder, I would like the form to adjust depending on the user's input, hiding or disabling the following three fields. So I would think to myself to add this rule:
 
 * If the check box is not checked, disable the make, model, and year textboxes.
 
