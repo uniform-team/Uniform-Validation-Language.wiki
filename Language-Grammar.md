@@ -165,7 +165,78 @@ valid | enabled | visible
 $("#myElement").ufm().valid() //or .enabled() or .visible()
 ```
 
-## Expessions
+## Expession
+
+The expression grammar looks complicated, but is this way to enforce order of operations and if the operator is a prefix, postfix, or infix operator and if the arity is unary or binary. The order of operations is represented more clearly by this table.
+
+![Expression Priority Table](http://i64.tinypic.com/2ahhd75.png)
+
+```javascript
+//Expression Grammar
+<expression>	->	<andOr>	
+<andOr>		->	<not> <andOr_>
+
+<andOr_>	->	and <not><andOr_>
+		|	or <not><andOr_>
+		|	Ø
+		
+		
+<not>		->	not <not>
+		|	<op>
+		
+<op>		->	<addSub> <op_>
+
+<op_>		->	equals <addSub><addSub_>
+		|	matches <addSub><addSub_>
+		|	is <addSub><addSub_>
+		|	< <addSub><addSub_>
+		|	> <addSub><addSub_>
+		|	<= <addSub><addSub_>
+		|	>= <addSub><addSub_>
+		|	Ø
+		
+<addSub>	->	<mulDivMod> <addSub_>
+
+<addSub_>	->	 + <mulDivMod><addSub_>
+		|	 - <mulDivMod><addSub_>
+		|	Ø
+		
+		
+<mulDivMod>	->	<exp6> <mulDivMod_>
+
+<mulDivMod_>	->	* <neg><mulDivMod_>
+		|	/ <neg><mulDivMod_>
+		|	% <neg><mulDivMod_>
+		|	Ø
+		
+<neg>		->	- <neg>
+		|	<anyAll>
+		
+<anyAll> 	->	any <dot> 
+		|	all <dot> 
+		|	<dot>
+
+<dot> 		->	<paren> <dot_>
+
+<dot_>		->	. <identifier> ( <args> ) <dot_> 
+		|	Ø
+
+<args>		->	<expression> <args_>
+		|	Ø
+
+<args_>		->	, <expression> <args_>
+
+<paren>		->	( <andOr> ) | <operand>
+
+<operand>	->	<number> | <string> | <variable> | <selector> | <state> | true | false
+
+<state> 	->	valid | string | number | enabled | visible | optional
+```
+* An _expression_ is always evaluated to true or false
+* An _expression_ is written after the __:__ in a _variable declaration_ or after the __:__ in a _statement_
+ 
+
+###
 ### Identifiers
 ### Operators
 ### Operands
