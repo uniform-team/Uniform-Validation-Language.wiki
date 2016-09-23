@@ -58,23 +58,31 @@ The following HTML markup constructs a web form for the user to fill out.
 The following code will apply the intended logic defined above:
 
 ```
-//root valid statement
-valid: carForm.valid;
+//regular expression variables
+@filled: /"."/; //will result to true for any character(s)
+@year: /"^[0-9]{4}$"/; //will result to true if compared to a 4 digit number
 
-carForm {
-    valid: 
-        subForm is valid or
+//root valid statement (#carForm)
+valid:  @subForm.valid or
         checkBox equals false;
+
+@subForm {
+    valid: 
+        make  matches @filled and
+        model matches @filled and
+        year  matches @year;
 }
 
-subForm {
-    valid: 
-        make  is valid and 
-        model is valid and 
-        year  is valid;
-    enabled:
-        checkBox equals true;
+make {
+    enabled: checkBox equals true;
 }
+model {
+    enabled: checkBox equals true;
+}
+year {
+    enabled: checkBox equals true;
+}
+
 ```
 
 To extract the validity of the entire form in the javascript file, one would simply write the code:
