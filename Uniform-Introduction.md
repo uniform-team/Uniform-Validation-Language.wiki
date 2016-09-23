@@ -79,7 +79,7 @@ subForm {
 
 To extract the validity of the entire form in the javascript file, one would simply write the code:
 ```javascript
-$("[name='#carForm")]").ufm().valid() //evaluates to boolean
+$("[name='#carForm]").ufm().valid() //evaluates to boolean
 ```
 
 Similarly to check to see if the subForm is enabled, one would write:
