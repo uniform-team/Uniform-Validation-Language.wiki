@@ -73,14 +73,8 @@ valid:  @subForm.valid or
         year  matches @year;
 }
 
-make {
-    enabled: checkBox equals true;
-}
-model {
-    enabled: checkBox equals true;
-}
-year {
-    enabled: checkBox equals true;
+make model year {
+    enabled: checkBox;
 }
 
 ```
