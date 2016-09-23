@@ -1,8 +1,7 @@
 # What is Uniform?
-
-> Do you spend more time thinking about how to code rather than actually coding?
-> Are you frustrated because validating a form in JavaScript makes no logical sense?
-> Do you wish you could just tell your computer when the form is valid?
+* Do you spend more time thinking about how to code rather than actually coding?
+* Are you frustrated because validating a form in JavaScript makes no logical sense?
+* Do you wish you could just tell your computer when the form is valid?
 
 These frustrating moments were the inspiration for creating Uniform.
 
