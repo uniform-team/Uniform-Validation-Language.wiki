@@ -57,10 +57,13 @@ The following HTML markup constructs a web form for the user to fill out.
 
 The following code will apply the intended logic defined above:
 
-```
-//regular expression variables
-@filled: /"."/; //will result to true for any character(s)
-@year: /"^[0-9]{4}$"/; //will result to true if compared to a 4 digit number
+```javascript
+
+//will result to true for any character(s)
+@filled: /"."/; 
+
+//will result to true if compared to a 4 digit number
+@year: /"^[0-9]{4}$"/; 
 
 //root valid statement (#carForm)
 valid:  @subForm.valid or
