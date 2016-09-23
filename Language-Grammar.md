@@ -87,6 +87,7 @@ testElt {
 * The value of a variable cannot be modified directly, although if set to an identifier can still be changed
 * Variable names can be resued within the same file provided they are within different scopes. 
 * If a variable name is resued, a warning will be triggered and the original variable will be overwritten.
+
 #### Grammar
 ```javascript
 <variable> -> @ <identifier> :
@@ -141,7 +142,7 @@ Descriptions of each tag can be found here:
 
 An _identifier_ is written in two places:
 
-### 1. As the header of a block
+#### 1. As the header of a block
 
 * The statements within the block apply to the block header identifier. 
 * The block header identifier stores the boolean expression of its tags: valid, enabled, and visible.
@@ -152,7 +153,7 @@ Using the same example in the block section above, the block header identifier i
 
 
 
-### 2. As an operand in a statement
+#### 2. As an operand in a statement
 * The value of the _identifier_ is extracted and replaced at run time as a _state_.
 
 #### Grammar
