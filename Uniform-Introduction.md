@@ -42,9 +42,9 @@ The following HTML markup constructs a web form for the user to fill out.
 ## HTML Form
 
 ```html
-<form id="myForm">
-  <input name="chkCar" type="checkbox">I have a car</input>
-  <div id="frmCar">
+<form id="carForm">
+  <input name="checkCar" type="checkbox">I have a car</input>
+  <div id="subForm">
     Make:  <input name="make"  type="text" /><br />
     Model: <input name="model" type="text" /><br />
     Year:  <input name="year"  type="text" /><br />
@@ -58,6 +58,9 @@ The following HTML markup constructs a web form for the user to fill out.
 The following code will apply the intended logic defined above:
 
 ```
+//root valid statement
+valid: carForm.valid;
+
 carForm {
     valid: 
         subForm is valid or
@@ -76,7 +79,7 @@ subForm {
 
 To extract the validity of the entire form in the javascript file, one would simply write the code:
 ```javascript
-$("#carForm").ufm().valid() //evaluates to boolean
+$("[name='#carForm")]").ufm().valid() //evaluates to boolean
 ```
 
 Similarly to check to see if the subForm is enabled, one would write:
