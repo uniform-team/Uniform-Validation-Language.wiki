@@ -1,5 +1,13 @@
 # What is Uniform?
 
+Do you spend more time thinking about how to code rather than actually coding?
+Are you frustrated because validating a form in JavaScript makes no logical sense?
+Do you wish you could just tell your computer when the form is valid?
+
+These frustrating moments were the inspiration for creating Uniform.
+
+Uniform is the logical solution for form validation.
+
 Uniform is a new computer language that simplifies HTML **\<form>** validation traditionally, written in javascript. 
 
 The design philosophy of the Uniform language is accurate, efficient, and accessible digital form validation.
