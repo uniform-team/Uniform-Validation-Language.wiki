@@ -5,9 +5,9 @@
 
 These frustrating moments were the inspiration for creating Uniform.
 
-Uniform is a new computer language that simplifies HTML **\<form>** validation traditionally, written in javascript.
+Uniform is a new logic language that simplifies HTML **\<form>** validation traditionally written in JavaScript.
 
-Uniform is the logical solution for form validation. 
+Uniform is the **logical** solution for form validation. 
 
 # Design Philosophy
 
@@ -26,23 +26,18 @@ Uniform is the pain-free solution for any web form.
 
 # Example
 ![html form][html_form]
-## Intended Form Logic
+## Description
 
 The form asks the user to answer two questions:
 * Do you have a car?
 * If so, what is its make, model, and year?
-
-If the user does not have a car, then the following questions, asking the make, model, and year, are irrelevant. As the form builder, I would like the form to adjust depending on the user's input, hiding or disabling the following three fields. So I would think to myself to add this rule:
-
-* If the check box is not checked, disable the make, model, and year textboxes.
-
 
 The following HTML markup constructs a web form for the user to fill out.
 
 ## HTML Form
 
 ```html
-<form id="carForm">
+<form id="carForm" method="POST" action="/submit">
   <input name="checkCar" type="checkbox">I have a car</input>
   <div id="subForm">
     Make:  <input name="make"  type="text" /><br />
@@ -53,22 +48,28 @@ The following HTML markup constructs a web form for the user to fill out.
 </form>
 ```
 
-## Uniform Validation Code
+## Uniform Validation
 
-The following code will apply the intended logic defined above:
+If the user does not have a car, then the following questions, asking the make, model, and year, are irrelevant. As the form builder, I would like the form to adjust depending on the user's input, disabling the following three fields. So I would think to myself:
+
+* If the check box is not checked, disable the make, model, and year textboxes.
+
+The following Uniform code will apply the intended logic defined above:
 
 ```javascript
-
-//will result to true for any character(s)
+// Regular expression matching any non-empty string
 @filled: /"."/; 
 
-//will result to true if compared to a 4 digit number
+// Regular expression matching 4-digit year (ex. 2016)
 @year: /"^[0-9]{4}$"/; 
 
-//root valid statement (#carForm)
-valid:  @subForm.valid or
-        checkBox equals false;
+// The form is valid when the user does not have a car
+// Or they have provided car information is valid
+valid: checkCar equals false
+       or @subForm.valid;
 
+// The car information is valid when the make is filled,
+// the model is filled, and the year is a 4-digit integer.
 @subForm {
     valid: 
         make  matches @filled and
@@ -76,20 +77,28 @@ valid:  @subForm.valid or
         year  matches @year;
 }
 
-make model year {
-    enabled: checkBox;
+// Only enable make, model, and year when the user has a car.
+// Disable the fields when the user does NOT have a car.
+make, model, year {
+    enabled: checkCar;
 }
-
 ```
 
-To extract the validity of the entire form in the javascript file, one would simply write the code:
+When the user submits the form, Uniform will automatically validate it and stop the submission if it was filled out incorrectly.
+
+If you do want some extra JavaScript logic on top of Uniform, you can extract the validity of the entire form using `uniform.root.valid.value`:
+
 ```javascript
-$("[name='#carForm']").ufm().valid() //evaluates to boolean
+if (uniform.root.valid.value) alert("Valid!");
+else alert("Invalid!");
 ```
 
-Similarly to check to see if the subForm is enabled, one would write:
+or you can listen to the `ufm:update` event:
+
 ```javascript
-$("[name='subForm']").ufm().enabled() //evaluates to boolean
+$(document).on("ufm:update", function (evt, tag, token) {
+    if (tag === "valid") alert(token.value); // true, false
+});
 ```
 
 [html_form]: http://i65.tinypic.com/2vjoj6d.png "Html Form"
