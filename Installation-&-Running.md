@@ -1,29 +1,51 @@
-### Contents:
-[Client-Side](#client-side)
+# Installation
 
-[Server-Side](#server-side)
-
+Uniform is installed as an NPM module. This is be done by running `$ npm install uniform-validation --save` in the project's working directory. This will install the language runtime under `node_modules/uniform-validation`.
 
 # Client-Side
 
-It is very simple to add Uniform to the client side. Simply include the two lines to the head of the HTML file:
+To add the language interpreter to the client-side scripts, simply reference the compiled script from the HTML. This script is present in `node_modules/uniform-validation/build/uniform.js`. This location is likely not served, so it can by copied or symbolically linked to a directory which is served.
+
+```sh
+# Unix
+# Assuming www/ is the root served directory
+# Symlink Uniform library to www/lib/
+$ ln -s node_modules/uniform-validation/build/uniform.js www/lib/uniform.js
+```
+
+```bat
+rem Windows
+rem Assuming www\ is the root served directory
+rem Symlink Uniform library to www\lib\
+> mklink www\lib\uniform.js node_modules\uniform-validation\build\uniform.js
+```
+
+Then source the language in the `<head>` tag of the page HTML and use Uniform's `href()` function to load the validation script for this particular page.
 ```html
-<script src="path/to/uniform.js"></script>
-<script>uniform.options.href("path/to/script.ufm");</script>
+<head>
+    <script src="lib/uniform.js"></script>
+    <script>uniform.options.href("path/to/script.ufm");</script>
+</head>
 ```
 
 ## Form Submission
 
-Form submission is handled the same way it is in standard HTML. Uniform will automatically check that the submitting **\<form>** tag is valid, and if so, it will submit the data in a format that the server validator expects. 
+Form submission is handled the same way it is in standard HTML. Uniform will automatically check that its root-level valid tag is true, and if so, it will submit the data normally. Otherwise, Uniform will prevent the submission and display an error message. 
 
-In the example below, when the user clicks the "Submit" button, the system automatically checks that **myForm** is valid, and if so, submits the checkbox (and any other inputs) as a **POST** request to **/submit**.
+In the example below, when the user clicks the "Submit" button, the system automatically checks if the form is valid (if the checkbox is checked). If the box is not checked, it will not submit anything to the server and instead display an error message. If the box is checked, Uniform will perform a POST request with the checkbox (along with any other inputs) to `/submit`.
 
+HTML:
 ```html
 <form id="myForm" method="POST" action="/submit">
     <input name="chkBox" type="checkbox" />
     ...
     <button type="submit">Submit</button>
 </form>
+```
+
+Uniform:
+```javascript
+valid: chkBox equals true;
 ```
 
 ## AJAX Submission
@@ -40,9 +62,9 @@ uniform.submit.ajax(options).then(function (res) {
 });
 ```
 
-The AJAX function is given an options object which should align to the format of the options in jQuery's **$.ajax()** call. Behind the scenes, all the **uniform.submit.ajax()** function does is replace the **options.data** value with Uniform data to submit, and then calls **\$.ajax()** to send the request.
+The AJAX function is given an `options` object which should align to the format of the options in jQuery's `$.ajax()` call. Behind the scenes, all the `uniform.submit.ajax()` function does is replace the `options.data` value with Uniform data to submit, and then calls `$.ajax()` to send the request.
 
-This does _not_ check if a form is valid. This decision was made because AJAX requests are often built ad hoc for a particular kind of action which was probably hidden from the user and may not have any kind of **/<form>** tag existing on the page to validate. Because of this, the **uniform.submit.ajax()** function does not check if anything is valid on the client. If the developer wanted such behavior, then he/she could simply check before sending the request like so:
+This does _not_ check if a form is valid. This decision was made because AJAX requests are often built ad hoc for a particular kind of action which was probably hidden from the user and may not have any kind of `<form>` tag existing on the page to validate. Because of this, the `uniform.submit.ajax()` function does not check if anything is valid on the client. If the developer wanted such behavior, then he/she could simply check before sending the request like so:
 
 ```javascript
 if ($("#rootForm").ufm().valid()) {
@@ -63,73 +85,23 @@ It is considered a best practice to check the form for validity before submittin
 
 # Server-Side
 
-To install Uniform on the server and use it to validate client data, use Node Package Manager (NPM). Install NodeJS (NPM should come with it) and then open a terminal and navigate to the root directory of the server code. Then simply run:
+Uniform is meant to be used as middleware for [Express](https://expressjs.com/). To use Uniform server-side and validate inputs before accepting them, require the `uniform-validation` module and give it the path to a particular Uniform script to create a validator for it. Then use that validator as middleware for the Express route you wish to validate. The `success` callback will be invoked when the data is valid, while the `error` callback will be invoked if the data is invalid (or anything else goes wrong).
 
-```
-$ npm install uniform-validation
-```
-
-This will install the server-side package in the current directory. It can now be used by any Node server in the same directory. In order to run the validator, it must be required and called. 
-
-The following code sample shows a simple blueprint for running the Uniform validator against a request.
-```javascript
-var express = require("express");
-var validate = require("uniform-validation");
-var app = express();
-
-// Generate middleware for UFM script and main selector
-var validator = validate({
-    path: <ufm-script>,
-    main: <main-selector>
-});
-
-// On POST request
-app.<verb>(
-    // To this url
-    <submit-url>,
-    // Use the file at <ufm-script> with <main-selector>
-    validator,
-    // If <main-selector> was valid, run this code
-    function (req, res) {
-        res.end("Valid!"); // Successful
-    },
-    // If <main-selector> was NOT valid (or had an error),
-    // run this code. MUST define all four params for Express
-    // to run this correctly
-    function (err, req, res, next) {
-        res.end("Invalid!"); // Failed
-    }
-);
-```
-
-A filled-in example of this blueprint follows. When a **POST** request is sent to **/car/submit**, it is validated against the Uniform script residing at **car/car.ufm** to see if the **\rootForm** selector is valid. If so, it will respond with the text "Valid!", otherwise it will respond with "Invalid!"
+Note: The `error` callback **must** declare 4 arguments for Express to identify it as an `error` callback. Otherwise it may not be invoked correctly when invalid data is submitted.
 
 ```javascript
+// Require Express and Uniform
 var express = require("express");
-var validate = require("uniform-validation");
-var app = express();
+app = express();
 
-// Generate middleware for UFM script and main selector
-var validator = validate({
-    path: "car/car.ufm",
-    main: "#rootForm"
-});
+var validator = require("uniform-validation");
+var myValidator = validator("path/to/script.ufm");
 
-// On POST request
-app.post(
-    // To this url
-    "/car/submit",
-    // Validate against "car/car.ufm" with "rootForm"
-    validator,
-    // If rootForm was valid, run this code
-    function (req, res) {
-        res.end("Valid!"); // Successful
-    },
-    // If rootForm was NOT valid (or had an error),
-    // run this code. MUST define all four params for Express
-    // to run this correctly
-    function (err, req, res, next) {
-        res.end("Invalid!"); // Failed
+// On POST request to /submit, validate input against path/to/script.ufm
+app.post("/submit", myValidator, function (req, res) {
+        res.end("Valid!"); // Submitted data was valid
+    }, function (err, req, res, next) {
+        res.end("Invalid!"); // Submitted data was invalid
     }
 );
 ```
