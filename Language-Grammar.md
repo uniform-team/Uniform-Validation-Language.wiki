@@ -2,12 +2,12 @@
 ![Grammar Tree](http://i68.tinypic.com/34q7d3m.png)
 
 ## Lexical Components
-* Identifier
-* Tag
-* Operator
-* Number
-* String
-* Regex
+* `<identifier>`: myIdentifier
+* `<tag>`: valid | enabled | visible | result | selector
+* `<number>`: 1234
+* `<string>`: "testing"
+* `<regex>`: /"regex"/
+* `<selector>`: $("selector")
 
 ## Uniform File
 * Consists of 1 or more Statement or Block
@@ -15,227 +15,210 @@
 
 #### Grammar
 ```javascript
-<file> -> <blockOrStatement> <blockOrStatements> | EMPTY
-```
-#### Example
-```javascript
-@exampleVar: /"."/; //statement (Variable Declaration)
-
-valid: @example.valid; //statement (Valid Statement)
-
-@example { //block (Variable Block)
-    valid: nestedElt.valid;
-    nestedElt {
-        valid: true;
-    }
-}
+<file> -> <blockOrStatements>
+<blockOrStatements> -> <blockOrStatement> <blockOrStatements> | Ø
 ```
 
 ## Statement
 * A statement defines a variable or tag with an expression.
 * A tag statement within the outer most scope of the program is attached to the root element.
-#### Grammar
+
+### Grammar
 ```javascript
 <statement> -> <variable> | <tag> : <expression>
 ```
-#### Example
+### Example
 ```javascript
-//Variable Declaration
-@exampleVar: true;
-
-//Root Tag Statement
-valid: @exampleVar;
+valid: true and true;
 ```
 
-### Block
-* A block comprises of two elements, a header and a body. 
-* The header is a variable or an identifier. 
-* The body contains information that can be recalled by the header with dot notation. 
-* The block's body consists of nested blocks or statements. 
-* Nested variables are contained within a local scope.
-* Blocks in Uniform are similar to creating objects in JavaScript.
+## Variable
+* A variable name begins with the '@'
+* The only naming restriction is that the variable name cannot contain ':'
+* Variables are bound to the expression they are given. Their current value will automatically update as their expression changes.
+* Variable names can be reused within the same file provided they are within different scopes.
+* If a variable name is reused in the same scope, a warning will be triggered and the original expression will be overwritten with the new expression.
 
-#### Grammar
+### Grammar
+```javascript
+<variable> -> @ <identifier> :
+```
+
+### Example
+```javascript
+//Declaration for var1
+@var1: myIdentifier;
+
+valid: @var1 equals "test"; //true or false depending on the value of <input name="myIdentifier" />
+```
+
+```javascript
+//Declaration for var2
+@var2: 10 * 5;
+
+valid: @var2 equals 50; //evaluates to 10 * 5 equals 50 -> true
+```
+
+## Block
+* A block comprises of two elements, a header and a body. 
+* The header is a variable or an identifier.
+* The body contains information that can be recalled by the header with dot notation. 
+* The block's body consists of statements or nested blocks
+* Nested variables are contained within a local scope.
+
+### Grammar
 ```javascript
 <block> -> <identifier> | <variable> { <blockOrStatements> }
 ```
 
-#### Example
+### Example
+```html
+<form>
+    <input type="text" name="outer" />
+    <div> <!-- @form -->
+        <input type="text" name="inner" />
+        <div> <!-- @subform -->
+            <input type="text" name="inner2" />
+        </div>
+    </div>
+</form>
+```
+
 ```javascript
-
-valid: testElt.valid and @nestedBlock;
-
-//block header
-@header {
-    //body
-    @nestedBlock {
-        valid: true;
-        @value: 10;
+// Block variable
+@form {
+    // Tag statement
+    valid: inner matches /"."/ and @subForm.valid;
+    
+    // Nested block variable
+    @subForm {
+        // Tag statement
+        valid: inner equals inner2;
     }
-   @nestedVar: 10;
-   return: @nestedBlock.valid;
 }
 
-testElt {
-    valid: 10 equals @header.@nestedVar;
-}
-```
-
-### Variable
-* A variable name begins with the '@' and ends with ':' 
-* The only naming restriction is that the variable name cannot contain ':' 
-* The value of a variable cannot be modified directly, although if set to an identifier can still be changed
-* Variable names can be resued within the same file provided they are within different scopes. 
-* If a variable name is resued, a warning will be triggered and the original variable will be overwritten.
-
-#### Grammar
-```javascript
-<variable> -> @ <identifier> :
-```
-#### Example
-```javascript
-//Declaration for var1
-@var1: otherElement;
-
-//Declaration for var2
-@var2: 10*5;
-
-element {
-    valid: @var1 is valid; //evaluates to true
+// Block identifier
+outer {
+    // Tag statement
+    valid: outer matches /"."/;
 }
 
-otherElement {
-    valid: @var2 equals 50; //evaluates to 10*5 equals 50 -> true
-}
-
-@!@#$%^*: "You probably shouldn't name your var this"; 
+// Root-level tag statement
+valid: outer.valid and @form.valid;
 ```
-### Tag
-* There are currently five different tag that are supported: valid, enabled, visible, selector, and return
-* The value of a tag is defined by an expression
-* The value of a tag may be extracted in javascript by using the following code:
 
-```javascript
-    $("[name='myElement']").ufm().valid(); //or any other tag name other than valid
-```
+## Tag
+* There are currently five different tag that are supported: valid, enabled, visible, selector, and result
+* The value of a tag is bound to that of its expression
 
 Descriptions of each tag can be found here:
-#### Grammar
+### Grammar
 ```javascript
-    <tag> -> valid | enabled | visible | return | selector
-```
-#### Example
-```javascript
-    valid: @block
-    @block {
-        return: true;
-        visible: false;
-        enabled: false;
-        valid: false;
-        selector: $("#form");
-    }
+<tag> -> valid | enabled | visible | result | selector
 ```
 
-### Identifier
-* An _identifier_ refers to the name of an HTML input to be validated. 
+* valid - Boolean representing whether or not the containing block is considered "valid"
+* enabled - Boolean representing whether or not the containing block is enabled for user input
+* visible - Boolean representing whether or not the containing block is visible to the user
+* result - Any data type which represents the "result" of the containing block. This should hold any information other forms may need from it while internal information can be kept hidden.
+* selector - jQuery selector to apply the enabled and visible tags to. For an identifier block this will default to the element with the name of the containing block.
+
+### Example
+```javascript
+@block {
+    result: "test"; //Any type
+    visible: true;  //Boolean
+    enabled: true;  //Boolean
+    valid: false;   //Boolean
+    selector: $("#myForm"); //jQuery selector this block references
+}
+```
+
+## Identifier
+* An identifier refers to the name of an HTML `<input />` element to be validated. 
 * The only restriction to an identifier is that it must not be a key word in Uniform.
 
-An _identifier_ is written in two places:
+An identifier can be used in two places:
 
-#### 1. As the header of a block
+### 1. As the header of a block
 
 * The statements within the block apply to the block header identifier. 
-* The block header identifier stores the boolean expression of its tags: valid, enabled, and visible.
+* The block header identifier stores the expression of all its tags.
 
-Using the same example in the block section above, the block header identifier is **myElement**. The tag **valid** is evaluated to true, and the following javascript expression will return true.
+### 2. As an operand in a statement
+* The value of the identifier is extracted and used in the expression.
+* The dot operation can be used to refer to tags underneath the identifier.
 
-**$("[name='myElement']").ufm().valid()** 
-
-
-
-#### 2. As an operand in a statement
-* The value of the _identifier_ is extracted and replaced at run time as a _state_.
-
-#### Grammar
-#### Example
+### Example
 ```javascript
-//Identifier Example
-valid: myElement;
-
 myElement {
-    return: otherElement equals true; 
-    //otherElement evaluates to true, so myElement is also true
-}
-
-otherElement {
     valid: true;
 }
+
+//myElement.valid reads `true` from myElement's valid tag
+//otherElement's value is used directly and compared with "test"
+valid: myElement.valid and otherElement equals "test";
 ```
-### Expression
-The expression grammar looks complicated, but is this way to enforce order of operations and if the operator is a prefix, postfix, or infix operator and if the arity is unary or binary. The order of operations is represented more clearly by this table.
+
+## Expression
+The expression grammar looks complicated, but is this way to enforce order of operations, prefix, postfix, or infix, and unary or binary. The order of operations is represented more clearly by this table.
+
 ![Expression Priority Table](http://i64.tinypic.com/2ahhd75.png)
-#### Grammar
+
+### Grammar
+The actual grammar is as follows:
+
 ```javascript
-//Expression Grammar
-<expression>    ->  <andOr> 
-<andOr>     ->  <not> <andOr_>
+<expression> -> <andOr>
 
-<andOr_>    ->  and <not><andOr_>
-        |   or <not><andOr_>
-        |   Ø
+<andOr>  -> <not> <andOr_>
+<andOr_> -> and <not> <andOr_>
+    | or <not> <andOr_>
+    | Ø
+<not> -> not <not>
+    | <comparator>
 
+<comparator>  -> <addSub> <comparator_>
+<comparator_> -> equals <addSub> <comparator_>
+    | matches <addSub> <comparator_>
+    | <  <addSub> <comparator_>
+    | >  <addSub> <comparator_>
+    | <= <addSub> <comparator_>
+    | >= <addSub> <comparator_>
+    | Ø
 
-<not>       ->  not <not>
-        |   <op>
+<addSub>  -> <mulDivMod> <addSub_>
+<addSub_> -> + <mulDivMod> <addSub_>
+    | - <mulDivMod> <addSub_>
+    | Ø
 
-<op>        ->  <addSub> <op_>
+<mulDivMod>  -> <neg> <mulDivMod_>
+<mulDivMod_> -> * <neg><mulDivMod_>
+    |  / <neg><mulDivMod_>
+    |  % <neg><mulDivMod_>
+    | Ø
 
-<op_>       ->  equals <addSub><addSub_>
-        |   matches <addSub><addSub_>
-        |   is <addSub><addSub_>
-        |   < <addSub><addSub_>
-        |   > <addSub><addSub_>
-        |   <= <addSub><addSub_>
-        |   >= <addSub><addSub_>
-        |   Ø
+<neg> ->  - <neg>
+    | <anyAll>
 
-<addSub>    ->  <mulDivMod> <addSub_>
+<anyAll> -> any <dot>
+    | all <dot>
+    | <dot>
 
-<addSub_>   ->   + <mulDivMod><addSub_>
-        |    - <mulDivMod><addSub_>
-        |   Ø
+<dot>  -> <paren> <dot_>
+<dot_> -> . <identifier> ( <args> ) <dot_>
+    | Ø
 
+<args>  -> <expression> <args_>
+<args_> -> , <expression> <args_>
+    | Ø
 
-<mulDivMod> ->  <exp6> <mulDivMod_>
+<paren> -> ( <expression> ) | <operand>
 
-<mulDivMod_>    ->  * <neg><mulDivMod_>
-        |   / <neg><mulDivMod_>
-        |   % <neg><mulDivMod_>
-        |   Ø
+<operand> -> <number> | <string> | <variable> | <selector> | true | false | this | <object>
 
-<neg>       ->  - <neg>
-        |   <anyAll>
-
-<anyAll>    ->  any <dot> 
-        |   all <dot> 
-        |   <dot>
-
-<dot>       ->  <paren> <dot_>
-
-<dot_>      ->  . <identifier> ( <args> ) <dot_> 
-        |   Ø
-
-<args>      ->  <expression> <args_>
-        |   Ø
-
-<args_>     ->  , <expression> <args_>
-
-<paren>     ->  ( <andOr> ) | <operand>
-
-<operand>   ->  <number> | <string> | <variable> | <selector> | <state> | true | false
-
-<state>     ->  valid | string | number | enabled | visible | optional
+<object> -> { <keyValuePairs> }
+<keyValuePairs> -> <keyValuePair> <keyValuePairs>
+    | Ø
+<keyValuePair> -> <identifier> : <expression> ;
 ```
-
-
-
