@@ -1,6 +1,6 @@
 # Installation
 
-Uniform is installed as an NPM module. This is be done by running `javascript $ npm install uniform-validation --save` in the project's working directory. This will install the language runtime under `node_modules/uniform-validation`.
+Uniform is installed as an NPM module. This is be done by running `$ npm install uniform-validation --save` in the project's working directory. This will install the language runtime under `node_modules/uniform-validation`.
 
 # Client-Side
 
