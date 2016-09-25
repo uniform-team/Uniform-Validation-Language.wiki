@@ -50,7 +50,7 @@ valid: chkBox equals true;
 
 ## AJAX Submission
 
-In single-page applications and often many other use cases, it becomes necessary to build an HTTP request directly in JavaScript and send it asynchronously without navigating the browser to a different page. To support this requirement, Uniform can be submitted as an AJAX request. This can be done using the **uniform.submit.ajax()** function.
+In single-page applications and often many other use cases, it becomes necessary to build an HTTP request directly in JavaScript and send it asynchronously without navigating the browser to a different page. To support this requirement, Uniform can be submitted as an AJAX request. This can be done using the `uniform.submit.ajax()` function.
 
 ```javascript
 var options = { method: "POST", url: "/submit" };
