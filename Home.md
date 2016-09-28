@@ -1,7 +1,7 @@
 # What is Uniform?
-* Do you spend more time thinking about how to code rather than actually coding?
-* Are you frustrated because validating a form in JavaScript makes no logical sense?
-* Do you wish you could just tell your computer when the form is valid?
+* Have you tried to implement simple form logic but find yourself with a mess of unmaintainable code?
+* Do you find yourself fighting the JavaScript language, rather than working with it?
+* Do you hate writing your form validation once on the client, and again on the server?
 
 These frustrating moments were the inspiration for creating Uniform.
 
