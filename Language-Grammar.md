@@ -193,17 +193,22 @@ The actual grammar is as follows:
     | Ø
 
 <mulDivMod>  -> <neg> <mulDivMod_>
-<mulDivMod_> -> * <neg><mulDivMod_>
-    |  / <neg><mulDivMod_>
-    |  % <neg><mulDivMod_>
+<mulDivMod_> -> * <neg> <mulDivMod_>
+    |  / <neg> <mulDivMod_>
+    |  % <neg> <mulDivMod_>
     | Ø
 
 <neg> ->  - <neg>
     | <anyAll>
 
-<anyAll> -> any <dot>
-    | all <dot>
+<anyAll> -> any <ifBlock>
+    | all <ifBlock>
+    | <ifBlock>
+
+<ifBlock> -> if <expression> then <expression> <elseIf> else <expression> end
     | <dot>
+<elseIf> -> else if <expression> then <expression> <elseIf>
+    | ø
 
 <dot>  -> <paren> <dot_>
 <dot_> -> . <identifier> ( <args> ) <dot_>
