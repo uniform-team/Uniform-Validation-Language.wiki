@@ -207,7 +207,7 @@ The actual grammar is as follows:
 
 <ifBlock> -> if <expression> then <expression> <elseIf> else <expression> end
     | <dot>
-<elseIf> -> else if <expression> then <expression> <elseIf>
+<elseIf> -> elif <expression> then <expression> <elseIf>
     | ø
 
 <dot>  -> <paren> <dot_>
