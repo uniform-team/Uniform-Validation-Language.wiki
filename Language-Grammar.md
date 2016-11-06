@@ -8,6 +8,7 @@
 * `<string>`: "testing"
 * `<regex>`: /"regex"/
 * `<selector>`: $("selector")
+* `<type>`: string | boolean | number
 
 ## Uniform File
 * Consists of 1 or more Statement or Block
@@ -15,8 +16,27 @@
 
 #### Grammar
 ```javascript
-<file> -> <blockOrStatements>
-<blockOrStatements> -> <blockOrStatement> <blockOrStatements> | Ø
+<file> -> <blockOrStatementOrDecls>
+<blockOrStatementOrDecls> -> ( <decl> | <blockOrStatement> ) <blockOrStatementOrDecls> | Ø
+<blockOrStatement> -> <block> | <statement>
+```
+
+## Declaration
+* An identifier must be declared before it can be used.
+* The name should match with the name attribute of an `<input />` tag on the HTML page.
+
+### Grammar
+```javascript
+<decl> -> <type> : <identifier> ;
+```
+
+### Example
+```html
+<input type="text" name="email" />
+```
+
+```javascript
+string: email; // Declares the input named "email" as a string
 ```
 
 ## Statement
@@ -46,17 +66,17 @@ valid: true and true;
 
 ### Example
 ```javascript
-//Declaration for var1
-@var1: myIdentifier;
+@var2: 10 * 5; //Declaration for var2
 
-valid: @var1 equals "test"; //true or false depending on the value of <input name="myIdentifier" />
+valid: @var2 equals 50; //evaluates to 10 * 5 equals 50 -> true
 ```
 
 ```javascript
-//Declaration for var2
-@var2: 10 * 5;
+string: myIdentifier;
 
-valid: @var2 equals 50; //evaluates to 10 * 5 equals 50 -> true
+@var1: myIdentifier; //Declaration for var1
+
+valid: @var1 equals "test"; //true or false depending on the value of <input name="myIdentifier" />
 ```
 
 ## Block
@@ -130,7 +150,7 @@ Descriptions of each tag can be found here:
     visible: true;  //Boolean
     enabled: true;  //Boolean
     valid: false;   //Boolean
-    selector: $("#myForm"); //jQuery selector this block references
+    selector: $("#myForm"); //jQuery selector that this block references
 }
 ```
 
