@@ -25,6 +25,9 @@ The Uniform language allows users to easily set validation rules for HTML web fo
 Uniform is the pain-free solution for any web form.
 
 # Example
+
+## TODO: This example is very out-of-date to the point of almost meaninglessness. See the [README](https://github.com/uniform-team/Uniform-Validation-Language/blob/master/README.md) for a more up-to-date example.
+
 ![html form][html_form]
 ## Description
 
