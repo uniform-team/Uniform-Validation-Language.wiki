@@ -1,3 +1,5 @@
+## TODO: This page is out-of-date to the point of meaninglessness. See the [README](https://github.com/uniform-team/Uniform-Validation-Language/blob/master/README.md) for a more up-to-date version.
+
 # Installation
 
 Uniform is installed as an NPM module. This is be done by running `$ npm install uniform-validation --save` in the project's working directory. This will install the language runtime under `node_modules/uniform-validation`.
